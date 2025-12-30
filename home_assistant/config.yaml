@@ -1,0 +1,203 @@
+# Home Assistant MQTT Configuration
+# Добавьте этот код в ваш configuration.yaml
+
+mqtt:
+  sensor:
+    # Датчик влажности почвы 1
+    - name: "Soil Moisture 1"
+      unique_id: "esp32_soil_moisture_1"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_1/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_1/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 2
+    - name: "Soil Moisture 2"
+      unique_id: "esp32_soil_moisture_2"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_2/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_2/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 3
+    - name: "Soil Moisture 3"
+      unique_id: "esp32_soil_moisture_3"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_3/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_3/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 4
+    - name: "Soil Moisture 4"
+      unique_id: "esp32_soil_moisture_4"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_4/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_4/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 5
+    - name: "Soil Moisture 5"
+      unique_id: "esp32_soil_moisture_5"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_5/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_5/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 6
+    - name: "Soil Moisture 6"
+      unique_id: "esp32_soil_moisture_6"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_6/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_6/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 7
+    - name: "Soil Moisture 7"
+      unique_id: "esp32_soil_moisture_7"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_7/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_7/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    # Датчик влажности почвы 8
+    - name: "Soil Moisture 8"
+      unique_id: "esp32_soil_moisture_8"
+      state_topic: "homeassistant/sensor/esp32_soil_moisture_8/state"
+      value_template: "{{ value_json.moisture }}"
+      unit_of_measurement: "%"
+      device_class: moisture
+      icon: mdi:water-percent
+      json_attributes_topic: "homeassistant/sensor/esp32_soil_moisture_8/state"
+      json_attributes_template: "{{ value_json | tojson }}"
+      availability_topic: "homeassistant/sensor/esp32_soil_moisture/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+# ============================================================================
+# Пример автоматизации для уведомления о низкой влажности
+# ============================================================================
+automation:
+  - alias: "Низкая влажность почвы - уведомление"
+    trigger:
+      - platform: numeric_state
+        entity_id:
+          - sensor.soil_moisture_1
+          - sensor.soil_moisture_2
+          - sensor.soil_moisture_3
+          - sensor.soil_moisture_4
+          - sensor.soil_moisture_5
+          - sensor.soil_moisture_6
+          - sensor.soil_moisture_7
+          - sensor.soil_moisture_8
+        below: 20
+        for:
+          minutes: 5
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "⚠️ Низкая влажность почвы"
+          message: "Датчик {{ trigger.to_state.name }} показывает {{ trigger.to_state.state }}%. Требуется полив!"
+
+  - alias: "Высокая влажность почвы - уведомление"
+    trigger:
+      - platform: numeric_state
+        entity_id:
+          - sensor.soil_moisture_1
+          - sensor.soil_moisture_2
+          - sensor.soil_moisture_3
+          - sensor.soil_moisture_4
+          - sensor.soil_moisture_5
+          - sensor.soil_moisture_6
+          - sensor.soil_moisture_7
+          - sensor.soil_moisture_8
+        above: 80
+        for:
+          minutes: 10
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "💧 Высокая влажность почвы"
+          message: "Датчик {{ trigger.to_state.name }} показывает {{ trigger.to_state.state }}%. Возможно переувлажнение!"
+
+# ============================================================================
+# Карточка для Lovelace Dashboard
+# ============================================================================
+# Добавьте в ваш ui-lovelace.yaml или через интерфейс:
+#
+# type: vertical-stack
+# cards:
+#   - type: entities
+#     title: Влажность почвы
+#     entities:
+#       - entity: sensor.soil_moisture_1
+#         name: Горшок 1
+#       - entity: sensor.soil_moisture_2
+#         name: Горшок 2
+#       - entity: sensor.soil_moisture_3
+#         name: Горшок 3
+#       - entity: sensor.soil_moisture_4
+#         name: Горшок 4
+#       - entity: sensor.soil_moisture_5
+#         name: Горшок 5
+#       - entity: sensor.soil_moisture_6
+#         name: Горшок 6
+#       - entity: sensor.soil_moisture_7
+#         name: Горшок 7
+#       - entity: sensor.soil_moisture_8
+#         name: Горшок 8
+#
+#   - type: history-graph
+#     title: История влажности (24 часа)
+#     hours_to_show: 24
+#     entities:
+#       - entity: sensor.soil_moisture_1
+#       - entity: sensor.soil_moisture_2
+#       - entity: sensor.soil_moisture_3
+#       - entity: sensor.soil_moisture_4
+#       - entity: sensor.soil_moisture_5
+#       - entity: sensor.soil_moisture_6
+#       - entity: sensor.soil_moisture_7
+#       - entity: sensor.soil_moisture_8
+
